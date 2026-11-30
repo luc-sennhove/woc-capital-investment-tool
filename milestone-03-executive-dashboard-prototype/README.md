@@ -5,8 +5,14 @@
 | File | Contents |
 | --- | --- |
 | `Lab3_Thunkable_WOC_ROI_Calculator.pdf` | Lab write-up, WOC consulting memo and app screenshots |
+| `WOC_ROI_Calculator_home.png` | Home screen: asset inputs and asset history |
+| `WOC_ROI_Calculator_result.png` | Results screen: tractor test case, $40,000 cost and $42,000 annual revenue, 5.0% ROI with the formula shown |
 
 **Live prototype:** https://ai.thunkable.com/copy/f176cb443d9ac8e20c1c8f4b01fa8436
+
+| Home screen | Results screen |
+| --- | --- |
+| ![Home screen](WOC_ROI_Calculator_home.png) | ![Results screen](WOC_ROI_Calculator_result.png) |
 
 ## What it is
 
