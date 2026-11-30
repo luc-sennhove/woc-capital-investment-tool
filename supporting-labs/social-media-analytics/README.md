@@ -1,4 +1,4 @@
-# Milestone 1: Social Media Analytics Lab
+# Supporting lab: Social Media Analytics Lab
 
 **Completed:** September 6, 2026 · **Author:** Luc Senn Hove
 

@@ -1,4 +1,4 @@
-# Milestone 4: SQL and Relational Database Lab
+# Supporting lab: SQL and Relational Database Lab
 
 **Completed:** September 27, 2026 · **Author:** Luc Senn Hove
 

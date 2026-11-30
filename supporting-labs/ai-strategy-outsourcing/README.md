@@ -1,4 +1,4 @@
-# Milestone 8: AI Strategy and Outsourcing
+# Supporting lab: AI Strategy and Outsourcing
 
 **Completed:** November 22, 2026 · **Author:** Luc Senn Hove
 

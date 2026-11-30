@@ -1,4 +1,4 @@
-# Milestone 7: Cybersecurity Incident Investigation
+# Supporting lab: Cybersecurity Incident Investigation
 
 **Completed:** November 15, 2026 · **Author:** Luc Senn Hove
 
@@ -13,4 +13,4 @@ An investigation of a ransomware attack on a retailer's warehouse and finance sy
 
 ## How it feeds the WOC recommendation
 
-This lab is the practical basis for our risk register (Milestone 10). It showed how an attack spreads when access and network segments are not controlled, which is why our top WOC risk is former seasonal employees who still have access, controlled with MFA, role-based access and same-day offboarding.
+This lab is the practical basis for our risk register (Milestone 6). It showed how an attack spreads when access and network segments are not controlled, which is why our top WOC risk is former seasonal employees who still have access, controlled with MFA, role-based access and same-day offboarding.
