@@ -1,0 +1,32 @@
+{
+  "epochs": 50,
+  "tests": [
+    {
+      "desc": "White leather sneakers leaning on a wall (Unsplash Ss0y2vhPFr0)",
+      "actual": "Footwear",
+      "pred": "Footwear",
+      "conf": 0.99
+    },
+    {
+      "desc": "Black high-top shoes held in a hand (Unsplash 38Rj8W-jxag)",
+      "actual": "Footwear",
+      "pred": "Footwear",
+      "conf": 0.93
+    },
+    {
+      "desc": "Black backpack on rocks at sunset, backlit (Unsplash u2Q_gr1Jfn4)",
+      "actual": "Backpacks",
+      "pred": "Backpacks",
+      "conf": 1.0
+    },
+    {
+      "desc": "Tan canvas backpack in a grass field (Unsplash 7e-VK6U-3Fs)",
+      "actual": "Backpacks",
+      "pred": "Backpacks",
+      "conf": 1.0
+    }
+  ],
+  "feasibility": "All four held-out photos were classified correctly, with confidence between 93% and 100%, even though the images differ a lot from each other: a hand in the frame, a backlit backpack against the sun, and an outdoor grass background. The lowest score (93%) came from the shoe held in a hand, which suggests that clutter around the item lowers confidence. That is exactly the situation at a returns desk. The result shows that a model trained on only 25 examples per category can tell product categories apart from a single photo, so the idea of photo-based category suggestions at the returns desk is technically workable. It also shows the setup cost is low: the prototype took under an hour and no code.",
+  "outcome": "Use information systems and technology to evaluate, plan, and manage real estate development projects.",
+  "outcomeParagraph": "This lab moved me toward that outcome because it walked through the same steps a developer uses to decide whether to take on a project: identify a problem worth solving, test it cheaply before committing capital, staff the work, estimate the cost, and weigh the risks. Building the Teachable Machine prototype was the equivalent of a feasibility study, and sizing a three-store pilot instead of a full rollout is the same logic as phasing a development to limit risk. The outsourcing analysis also maps directly onto development, where most of the work is done by outside parties: architects, engineers, general contractors, and subcontractors. Choosing candidates on track record, ratings, and rate, and deciding which roles to keep in-house, is the same judgment a developer makes when hiring a project team. I also see a direct use for image-recognition AI in my field: tracking construction progress from site photos, flagging safety issues, or checking work against plans. Going forward, I will use this approach of proof of concept, cost estimate, sourcing decision, and risk review when evaluating any technology or contractor for a development project."
+}
