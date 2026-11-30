@@ -4,12 +4,15 @@
 
 | File | Contents |
 | --- | --- |
+| `WOC_Dashboard.png` | Screenshot of the finished WOC Dashboard |
 | `Part2_WOC_Dashboard.twbx` | **WOC Dashboard**, packaged with its data. Opens directly in Tableau. |
 | `Part2_WOC_Dashboard.twb` | The same workbook unpackaged; reads `woc_track_e_finance.csv` from this folder |
 | `woc_track_e_finance.csv` | Track E dataset: 400 WOC capital investments in 2025 |
 | `Part1_Superstore_Dashboard.twb` | Part 1: Tableau practice dashboard on the Global Superstore course dataset |
 
 ## The WOC Dashboard
+
+![WOC Dashboard: Avg ROI by asset type and location, cost vs net profit, revenue vs maintenance](WOC_Dashboard.png)
 
 Three views on one dashboard:
 
