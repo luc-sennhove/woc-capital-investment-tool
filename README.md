@@ -59,7 +59,6 @@ The final presentation combines these into one recommendation: a capital investm
 | --- | --- |
 | Luc Senn Hove | Lab 1: Tableau dashboard and financial modeling |
 | Hayes Deaver | Lab 2: SQL schema and financial analysis |
-| Spencer Ferries | Lab 3: Wix prototype and platform evaluation |
 | Noah Gardinera | Lab 4: Vibe-coded ROI prototype |
 | Carson Malo | Lab 5: Cybersecurity risk register |
 | Brendan Song | Lab 6: Implementation and AI governance plan |
