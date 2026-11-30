@@ -40,6 +40,9 @@ Folders are in the order the work was completed. Each folder has its own README 
 | [`milestone-03-tableau-dashboard/`](milestone-03-tableau-dashboard/) | Sep 21 | Tableau dashboard (Superstore course dataset) | Profit-by-category analysis: a category can sell well and still lose money. The same lens the WOC dashboard applies to capital by store and asset type. |
 | [`milestone-04-collaboration-lab/`](milestone-04-collaboration-lab/) | Oct 25-26 | Team capital decision for a product launch, draft and final | Pilot-with-exit-criteria decision and a likelihood/impact risk matrix, both reused in the WOC recommendation and risk register |
 | [`milestone-05-ai-strategy/`](milestone-05-ai-strategy/) | Nov 22 | AI prototype and outsourcing decision for an outdoor retailer | Human-in-the-loop AI design and build-vs-outsource analysis behind our WOC AI governance rules |
+| [`milestone-06-platform-evaluation/`](milestone-06-platform-evaluation/) | Nov 29 | Weighted platform evaluation | In-house Power BI build (3.85) beats Cube (3.30) and Jirav (3.15) for the pilot |
+| [`milestone-07-risk-register/`](milestone-07-risk-register/) | Nov 29 | Cybersecurity and governance risk register | Top three risks of the tool (former-employee access, vendor risk, manipulated inputs) with likelihood, impact and controls |
+| [`milestone-08-ai-governance-and-roadmap/`](milestone-08-ai-governance-and-roadmap/) | Nov 29 | AI governance rules and 30/90/365-day roadmap | Where AI may draft and where people decide, plus the phased rollout with success measures |
 | [`presentation/`](presentation/) | Nov 29 | Executive presentation (draft) | The 12-slide recommendation deck that pulls the milestones together |
 
 ## How the work builds to the recommendation
@@ -51,7 +54,7 @@ Folders are in the order the work was completed. Each folder has its own README 
 5. **Collaboration lab:** practice a capital decision as a team, with a capped pilot and exit criteria.
 6. **AI strategy:** set where AI helps staff and where a person must confirm.
 
-The final presentation combines these into one recommendation: a capital investment evaluation tool, piloted for 90 days at Downtown SLC. The platform evaluation, cybersecurity risk register and implementation roadmap appear in the final deck.
+The final presentation combines these into one recommendation: a capital investment evaluation tool, piloted for 90 days at Downtown SLC. Milestones 6 to 8 record the platform choice, risk controls, AI rules and rollout plan behind that recommendation, taken from the team's presentation.
 
 ## Team
 
