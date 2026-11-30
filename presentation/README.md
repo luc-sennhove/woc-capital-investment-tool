@@ -2,7 +2,7 @@
 
 | File | Contents |
 | --- | --- |
-| `Group3_WOC_Presentation_draft.pdf` | Working draft of the 12-slide executive deck (November 29, 2026), now using the WOC data from Milestone 1. The live demo result on slide 10 is still to be added. |
+| `Group3_WOC_Presentation_draft.pdf` | Working draft of the 12-slide executive deck (November 29, 2026), now using the WOC data from Milestone 1. |
 
 **Recommendation:** approve a 90-day pilot of the Capital Investment Evaluation Tool at Downtown SLC.
 
