@@ -9,9 +9,9 @@
 AI summarizes a store's rental and revenue history and drafts the investment memo for each purchase request. It can suggest starting assumptions, labeled "AI-suggested."
 **Value:** requests prepared in minutes instead of hours.
 
-### Where it failed in testing
+### Where AI failed in our own work
 
-Asked about a $40,000 ski rental fleet for Sandy, the AI recommended buying it with no margin or usage data, and based its math on a four-season ski lifespan it had assumed.
+In our Milestone 2 analysis (Lab 6, Gemini), the AI's margin estimate left out tariffs, fulfillment and advertising costs, and safety certification. Taken as given, it would have overstated contribution margin by about 25 points. The output looked plausible and was wrong.
 **Lesson:** AI may draft but never recommend, and every assumption must be labeled and confirmed by a person.
 
 ### Oversight rules
