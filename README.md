@@ -37,6 +37,7 @@ We recommend a **90-day pilot on rental gear at Downtown SLC**, built in-house o
 | 4 | Cloud Analytics Evaluation | Lab 5: Google Cloud | [`milestone-04-cloud-analytics-evaluation/`](milestone-04-cloud-analytics-evaluation/) | Google Cloud VM lab plus a weighted platform evaluation: in-house Power BI (3.85) vs. Cube (3.30) vs. Jirav (3.15) |
 | 5 | AI-Assisted Financial Dashboard Prototype | Lab 7: Web page with ChatGPT | [`milestone-05-ai-assisted-dashboard-prototype/`](milestone-05-ai-assisted-dashboard-prototype/) | Three AI-built drafts of a request-and-approval web app: validated intake, KPI dashboard, estimator and automatic finance routing, the same pattern as the WOC tool |
 | 6 | Financial Governance & Implementation | Lab 11: Implementation & Change Mgmt | [`milestone-06-governance-and-implementation/`](milestone-06-governance-and-implementation/) | AI oversight rules, 30/90/365-day rollout with success measures, adoption plan and risk register |
+| 7 | Vibe-coded prototype | AI-assisted coding (Claude) | [`milestone-07-woc-capital-request-tool/`](milestone-07-woc-capital-request-tool/) | **WOC Capital Request Tool**: NPV, IRR and payback against the hurdle rate using 2025 WOC benchmarks, with a ranked comparison and the full prompt log. Opens in any browser. |
 | — | Executive presentation | — | [`presentation/`](presentation/) | The 12-slide recommendation deck |
 
 ## How the milestones build to the recommendation
@@ -46,7 +47,8 @@ We recommend a **90-day pilot on rental gear at Downtown SLC**, built in-house o
 3. **Prototype (M3):** a manager-facing tool that applies the same ROI test to every request.
 4. **Choose a platform (M4):** cloud turns up-front cost into a monthly cost, and an in-house Power BI build wins for the pilot.
 5. **Build with AI (M5):** an AI-assisted prototype of request intake, a dashboard and approval routing, tested by hand at every draft.
-6. **Govern and roll out (M6):** rules for AI, a hurdle rate, training, adoption and risk controls, in phases.
+6. **Build the engine (M7):** a working, AI-coded version of the ROI check, tested against hand calculations.
+7. **Govern and roll out (M6):** rules for AI, a hurdle rate, training, adoption and risk controls, in phases.
 
 ## Supporting labs
 
