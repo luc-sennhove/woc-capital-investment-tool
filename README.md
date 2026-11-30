@@ -30,27 +30,27 @@ We recommend starting with a **90-day pilot on rental gear at Downtown SLC**, th
 
 ## Repository map
 
-| Folder | Lab | Artifact | What it shows |
+Folders are in the order the work was completed. Each folder has its own README with the files, a summary and how it feeds the WOC recommendation.
+
+| Folder | Completed | Artifact | What it contributes |
 | --- | --- | --- | --- |
-| [`milestone-00-proposal/`](milestone-00-proposal/) | Proposal | Group proposal | Track choice, problem statement, preliminary recommendation, team roles and the six-lab work plan |
-| `milestone-01/` | Lab 1 | Tableau dashboard | WOC's capital spending history across the three locations, and which asset categories (rental gear, vehicles, fixtures) show the highest and lowest implied ROI. This is the baseline evidence for where decisions are weakest. |
-| `milestone-02/` | Lab 2 | SQL schema and queries | Data model for capital purchases, asset lifetimes, revenue by location and depreciation, with queries that surface location-specific ROI. It defines the inputs the ROI engine needs. |
-| `milestone-03/` | Lab 3 | Wix prototype and platform evaluation | Executive interface for entering a proposed purchase and comparing scenarios, plus a weighted comparison of an in-house build with Power BI against Cube and Jirav on cost, fit, usability, scalability and risk |
-| `milestone-04/` | Lab 4 | Vibe-coded ROI prototype | Working prototype that takes asset cost, useful life and location revenue and returns NPV, IRR and payback period, with the prompt log used to build it |
-| `milestone-05/` | Lab 5 | Cybersecurity risk register | Top risks the tool introduces (unauthorized access to financial data, SaaS vendor risk, manipulated inputs), each with likelihood, impact and a control sized for WOC |
-| `milestone-06/` | Lab 6 | Implementation and AI governance plan | Phased 30-day, 90-day and 6-to-12-month rollout with success measures, plus rules for where AI may help draft analysis and where CFO review is required |
-| `presentation/` | Final | Executive presentation | The final deck, with each slide tracing back to one of the artifacts above |
+| [`milestone-00-proposal/`](milestone-00-proposal/) | Sep 2 | Group proposal | Track choice, problem statement, preliminary recommendation, team roles and the semester work plan |
+| [`milestone-01-social-media-analytics/`](milestone-01-social-media-analytics/) | Sep 6 | Excel and ChatGPT analysis of two brand campaigns | Showed that AI states wrong numbers confidently. Rule carried into WOC: tested code calculates, AI only explains. |
+| [`milestone-02-woc-roi-prototype/`](milestone-02-woc-roi-prototype/) | Sep 20 | **WOC ROI Calculator** built in Thunkable, with a consulting memo | First working version of the tool: a manager enters asset cost and expected revenue and gets a standard ROI figure. Its single-period limitation led us to NPV, IRR and payback. |
+| [`milestone-03-tableau-dashboard/`](milestone-03-tableau-dashboard/) | Sep 21 | Tableau dashboard (Superstore course dataset) | Profit-by-category analysis: a category can sell well and still lose money. The same lens the WOC dashboard applies to capital by store and asset type. |
+| [`milestone-04-collaboration-lab/`](milestone-04-collaboration-lab/) | Oct 25-26 | Team capital decision for a product launch, draft and final | Pilot-with-exit-criteria decision and a likelihood/impact risk matrix, both reused in the WOC recommendation and risk register |
+| [`milestone-05-ai-strategy/`](milestone-05-ai-strategy/) | Nov 22 | AI prototype and outsourcing decision for an outdoor retailer | Human-in-the-loop AI design and build-vs-outsource analysis behind our WOC AI governance rules |
 
-## How the milestones connect
+## How the work builds to the recommendation
 
-Each lab is an input to the next:
+1. **Proposal:** define the problem: WOC buys assets without a return test.
+2. **Analytics lab:** learn where AI can and cannot be trusted with numbers.
+3. **WOC ROI Calculator:** build a first standardized return check and find its limits.
+4. **Dashboard:** show return by category and location, not just revenue.
+5. **Collaboration lab:** practice a capital decision as a team, with a capped pilot and exit criteria.
+6. **AI strategy:** set where AI helps staff and where a person must confirm.
 
-1. **Lab 1** shows where capital decisions are weakest today.
-2. **Lab 2** defines the data needed to measure return on each asset.
-3. **Lab 3** designs what executives see and picks the platform to build it on.
-4. **Lab 4** builds the ROI engine that runs on the Lab 2 data model.
-5. **Lab 5** identifies the risks of putting real financial data into the tool.
-6. **Lab 6** turns all of it into a rollout plan with human oversight on every decision.
+The final presentation combines these into one recommendation: a capital investment evaluation tool, piloted for 90 days at Downtown SLC. The platform evaluation, cybersecurity risk register and implementation roadmap appear in the final deck.
 
 ## Team
 
