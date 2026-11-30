@@ -40,6 +40,7 @@ Folders are in the order the work was completed. Each folder has its own README 
 | [`milestone-03-tableau-dashboard/`](milestone-03-tableau-dashboard/) | Sep 21 | Tableau dashboard (Superstore course dataset) | Profit-by-category analysis: a category can sell well and still lose money. The same lens the WOC dashboard applies to capital by store and asset type. |
 | [`milestone-04-collaboration-lab/`](milestone-04-collaboration-lab/) | Oct 25-26 | Team capital decision for a product launch, draft and final | Pilot-with-exit-criteria decision and a likelihood/impact risk matrix, both reused in the WOC recommendation and risk register |
 | [`milestone-05-ai-strategy/`](milestone-05-ai-strategy/) | Nov 22 | AI prototype and outsourcing decision for an outdoor retailer | Human-in-the-loop AI design and build-vs-outsource analysis behind our WOC AI governance rules |
+| [`presentation/`](presentation/) | Nov 29 | Executive presentation (draft) | The 12-slide recommendation deck that pulls the milestones together |
 
 ## How the work builds to the recommendation
 
