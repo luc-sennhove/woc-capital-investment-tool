@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WOC Capital Request Tool</title>
+<style>
+  :root {
+    --navy: #16243a; --ink: #1f2937; --muted: #5b6676; --line: #d9dee5;
+    --bg: #f3f5f8; --card: #ffffff; --accent: #c2410c; --good: #1f7a4d;
+    --warn: #b45309; --bad: #b42318;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--navy); color: #fff; padding: 20px 24px; }
+  header .kicker { color: #e8a07e; font-size: 12px; letter-spacing: .12em; font-weight: 700; }
+  header h1 { margin: 6px 0 4px; font-family: Cambria, Georgia, serif; font-size: 28px; }
+  header p { margin: 0; color: #c9d3dd; font-size: 14px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; display: grid; grid-template-columns: 380px 1fr; gap: 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  h2 { font-family: Cambria, Georgia, serif; font-size: 19px; margin: 0 0 12px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+  input, select { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 15px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  button { cursor: pointer; border: 0; border-radius: 6px; padding: 10px 14px; font-size: 14px; font-weight: 600; }
+  .primary { background: var(--navy); color: #fff; width: 100%; margin-top: 14px; }
+  .secondary { background: #e8edf3; color: var(--ink); }
+  .bench { background: #f7f9fb; border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 12px; font-size: 13px; }
+  .bench b { color: var(--ink); }
+  .decision { border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; color: #fff; }
+  .decision .label { font-size: 12px; letter-spacing: .1em; font-weight: 700; opacity: .9; }
+  .decision .verdict { font-family: Cambria, Georgia, serif; font-size: 24px; font-weight: 700; margin: 4px 0; }
+  .decision.approve { background: var(--good); } .decision.review { background: var(--warn); } .decision.reject { background: var(--bad); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: var(--navy); color: #fff; font-weight: 600; }
+  .neg { color: var(--bad); font-weight: 600; } .pos { color: var(--good); font-weight: 600; }
+  .stack > * + * { margin-top: 20px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .empty { color: var(--muted); font-size: 14px; }
+  footer { max-width: 1180px; margin: 0 auto; padding: 0 16px 30px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">WASATCH OUTFITTERS COLLECTIVE · CAPITAL INVESTMENT EVALUATION TOOL · PROTOTYPE</div>
+  <h1>Capital Request Tool</h1>
+  <p>Every major purchase gets the same financial test: NPV, IRR and payback against the hurdle rate, using what similar assets actually earned in 2025.</p>
+</header>
+
+<main>
+  <!-- ===== REQUEST FORM ===== -->
+  <section class="card">
+    <h2>1. New capital request</h2>
+    <label for="name">Request name</label>
+    <input id="name" value="Rental skis refresh">
+
+    <div class="row">
+      <div>
+        <label for="location">Store</label>
+        <select id="location"></select>
+      </div>
+      <div>
+        <label for="type">Asset type</label>
+        <select id="type"></select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="cost">Purchase cost ($)</label>
+        <input id="cost" type="number" min="0" step="500" value="30000">
+      </div>
+      <div>
+        <label for="life">Useful life (years)</label>
+        <input id="life" type="number" min="1" max="15" step="1" value="3">
+      </div>
+    </div>
+
+    <button class="secondary" id="useBench" style="width:100%;margin-top:12px">Fill revenue and upkeep from 2025 data</button>
+    <div class="bench" id="bench"></div>
+
+    <div class="row">
+      <div>
+        <label for="rev">Year-1 revenue ($)</label>
+        <input id="rev" type="number" min="0" step="500">
+      </div>
+      <div>
+        <label for="maint">Annual upkeep ($)</label>
+        <input id="maint" type="number" min="0" step="100">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="decline">Revenue drop per year (%)</label>
+        <input id="decline" type="number" min="0" max="90" step="1" value="15">
+        <div class="hint">Gear earns less as it ages.</div>
+      </div>
+      <div>
+        <label for="hurdle">Hurdle rate (%)</label>
+        <input id="hurdle" type="number" min="0" max="40" step="0.5" value="10">
+        <div class="hint">Set by the CFO (10–12%).</div>
+      </div>
+    </div>
+
+    <button class="primary" id="evaluate">Evaluate request</button>
+    <button class="secondary" id="save" style="width:100%;margin-top:8px">Save to comparison</button>
+  </section>
+
+  <!-- ===== RESULTS ===== -->
+  <section class="stack">
+    <div class="card">
+      <h2>2. Result</h2>
+      <div id="decision"></div>
+      <table>
+        <thead><tr><th>Scenario</th><th>Year-1 revenue</th><th>NPV</th><th>IRR</th><th>Payback</th></tr></thead>
+        <tbody id="scenarios"></tbody>
+      </table>
+      <div class="note">Low and high scenarios move revenue 20% down and up. Numbers are calculated in code from the inputs above; nothing on this page is generated by AI.</div>
+    </div>
+
+    <div class="card">
+      <h2>3. Compare requests</h2>
+      <div id="compare"><p class="empty">Save two or more requests to compare them side by side.</p></div>
+      <button class="secondary" id="clear" style="margin-top:10px">Clear comparison</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Prototype for the IS 3060 KPMG Consulting Challenge, Track E. Benchmarks come from woc_track_e_finance.csv (400 WOC investments in 2025):
+  first-year revenue as a multiple of purchase cost, and upkeep as a share of revenue, for each asset type and store.
+</footer>
+
+<script>
+// ---- 2025 benchmarks by asset type and store, computed from woc_track_e_finance.csv ----
+// revMultiple = first-year revenue / purchase cost; maintShare = upkeep / revenue;
+// avgRoi = dataset's average first-year ROI %; lossShare = share of 2025 purchases with negative first-year profit.
+const BENCH = {"Store Remodel":{"Sandy":{"n":34,"revMultiple":1.042,"maintShare":0.116,"avgRoi":-12.0,"lossShare":0.59},"Park City":{"n":31,"revMultiple":0.87,"maintShare":0.159,"avgRoi":-27.5,"lossShare":0.84},"Downtown SLC":{"n":35,"revMultiple":1.021,"maintShare":0.123,"avgRoi":-8.3,"lossShare":0.6}},"High-End Skis":{"Sandy":{"n":23,"revMultiple":1.099,"maintShare":0.11,"avgRoi":-6.3,"lossShare":0.57},"Downtown SLC":{"n":26,"revMultiple":0.804,"maintShare":0.181,"avgRoi":-33.2,"lossShare":0.81},"Park City":{"n":34,"revMultiple":1.864,"maintShare":0.067,"avgRoi":75.2,"lossShare":0.0}},"Guided Tour Vans":{"Sandy":{"n":35,"revMultiple":0.921,"maintShare":0.141,"avgRoi":-20.7,"lossShare":0.63},"Downtown SLC":{"n":41,"revMultiple":0.883,"maintShare":0.153,"avgRoi":-24.8,"lossShare":0.71},"Park City":{"n":36,"revMultiple":0.974,"maintShare":0.121,"avgRoi":-13.2,"lossShare":0.67}},"E-Bikes":{"Park City":{"n":37,"revMultiple":0.905,"maintShare":0.13,"avgRoi":-18.3,"lossShare":0.73},"Sandy":{"n":33,"revMultiple":0.915,"maintShare":0.143,"avgRoi":-19.5,"lossShare":0.67},"Downtown SLC":{"n":35,"revMultiple":1.486,"maintShare":0.085,"avgRoi":35.9,"lossShare":0.06}}};
+const LOCATIONS = ["Downtown SLC", "Park City", "Sandy"];
+const TYPES = ["High-End Skis", "E-Bikes", "Guided Tour Vans", "Store Remodel"];
+const DEFAULT_LIFE = {"High-End Skis": 3, "E-Bikes": 4, "Guided Tour Vans": 6, "Store Remodel": 8};
+const FAST_TRACK_LIMIT = 5000; // roadmap: items under $5k skip full review
+
+// ---- Finance functions (deterministic) ----
+function cashFlows(cost, rev1, maint, life, declinePct) {
+  const flows = [-cost];
+  for (let t = 1; t <= life; t++) {
+    const rev = rev1 * Math.pow(1 - declinePct / 100, t - 1);
+    flows.push(rev - maint);
+  }
+  return flows;
+}
+function npv(rate, flows) {
+  return flows.reduce((sum, cf, t) => sum + cf / Math.pow(1 + rate, t), 0);
+}
+function irr(flows) {
+  // Bisection between -99% and 1000%; returns null if NPV does not change sign.
+  let lo = -0.99, hi = 10;
+  let fLo = npv(lo, flows), fHi = npv(hi, flows);
+  if (fLo * fHi > 0) return null;
+  for (let i = 0; i < 200; i++) {
+    const mid = (lo + hi) / 2, fMid = npv(mid, flows);
+    if (Math.abs(fMid) < 1e-7) return mid;
+    if (fLo * fMid < 0) { hi = mid; fHi = fMid; } else { lo = mid; fLo = fMid; }
+  }
+  return (lo + hi) / 2;
+}
+function payback(flows) {
+  // Years until cumulative (undiscounted) cash flow turns positive; null if never within life.
+  let cum = flows[0];
+  for (let t = 1; t < flows.length; t++) {
+    if (cum + flows[t] >= 0) return (t - 1) + (-cum / flows[t]);
+    cum += flows[t];
+  }
+  return null;
+}
+
+// ---- Formatting ----
+const money = v => (v < 0 ? "–$" : "$") + Math.abs(Math.round(v)).toLocaleString();
+const pct = v => v === null ? "n/a" : (v * 100).toFixed(1) + "%";
+const yrs = v => v === null ? "Not within life" : v.toFixed(1) + " yrs";
+const cls = v => v < 0 ? "neg" : "pos";
+const $ = id => document.getElementById(id);
+
+// ---- UI wiring ----
+LOCATIONS.forEach(l => $("location").add(new Option(l, l)));
+TYPES.forEach(t => $("type").add(new Option(t, t)));
+$("location").value = "Park City";
+
+function showBench() {
+  const b = BENCH[$("type").value][$("location").value];
+  $("bench").innerHTML =
+    `<b>2025 at ${$("location").value}, ${$("type").value}</b> (${b.n} purchases): ` +
+    `first-year revenue was <b>${b.revMultiple.toFixed(2)}×</b> cost, upkeep took <b>${Math.round(b.maintShare * 100)}%</b> of revenue, ` +
+    `average first-year ROI <b class="${cls(b.avgRoi)}">${b.avgRoi > 0 ? "+" : ""}${b.avgRoi}%</b>, and ${Math.round(b.lossShare * 100)}% lost money in year one.`;
+}
+function fillFromBench() {
+  const b = BENCH[$("type").value][$("location").value];
+  const cost = +$("cost").value || 0;
+  $("rev").value = Math.round(cost * b.revMultiple / 100) * 100;
+  $("maint").value = Math.round(cost * b.revMultiple * b.maintShare / 100) * 100;
+  showBench();
+}
+function readInputs() {
+  return {
+    name: $("name").value.trim() || "Untitled request",
+    location: $("location").value, type: $("type").value,
+    cost: +$("cost").value || 0, life: Math.max(1, Math.round(+$("life").value || 1)),
+    rev: +$("rev").value || 0, maint: +$("maint").value || 0,
+    decline: +$("decline").value || 0, hurdle: (+$("hurdle").value || 0) / 100
+  };
+}
+function evaluate(r) {
+  const out = {};
+  [["Low (–20%)", 0.8], ["Base", 1.0], ["High (+20%)", 1.2]].forEach(([label, k]) => {
+    const flows = cashFlows(r.cost, r.rev * k, r.maint, r.life, r.decline);
+    out[label] = { rev: r.rev * k, npv: npv(r.hurdle, flows), irr: irr(flows), payback: payback(flows) };
+  });
+  const base = out["Base"], low = out["Low (–20%)"];
+  let verdict, kind, reason;
+  if (base.npv < 0) {
+    verdict = "Reject"; kind = "reject";
+    reason = `Base case does not earn the ${(r.hurdle * 100).toFixed(1)}% hurdle rate over ${r.life} years.`;
+  } else if (low.npv < 0) {
+    verdict = "Send to CFO"; kind = "review";
+    reason = "Clears the hurdle in the base case but not if revenue comes in 20% low. Needs a closer look.";
+  } else {
+    verdict = "Approve"; kind = "approve";
+    reason = "Clears the hurdle rate even if revenue comes in 20% below plan.";
+  }
+  const tier = r.cost < FAST_TRACK_LIMIT ? "Fast track: under $5,000, skips full review" : "Full review: $5,000 or more";
+  return { scenarios: out, verdict, kind, reason, tier };
+}
+function render() {
+  const r = readInputs(), e = evaluate(r);
+  $("decision").innerHTML =
+    `<div class="decision ${e.kind}"><div class="label">${r.name.toUpperCase()} · ${r.type} · ${r.location}</div>` +
+    `<div class="verdict">${e.verdict}</div><div>${e.reason}</div><div style="margin-top:6px;opacity:.9">${e.tier}</div></div>`;
+  $("scenarios").innerHTML = Object.entries(e.scenarios).map(([k, s]) =>
+    `<tr><td>${k}</td><td>${money(s.rev)}</td><td class="${cls(s.npv)}">${money(s.npv)}</td><td>${pct(s.irr)}</td><td>${yrs(s.payback)}</td></tr>`
+  ).join("");
+  return { r, e };
+}
+
+// ---- Comparison (kept in this browser only) ----
+const KEY = "woc-capital-requests";
+function loadSaved() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (_) { return []; } }
+function storeSaved(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (_) {} }
+let saved = loadSaved();
+function renderCompare() {
+  if (saved.length === 0) { $("compare").innerHTML = '<p class="empty">Save two or more requests to compare them side by side.</p>'; return; }
+  const rows = saved.map(x => ({ ...x, pi: (x.npv + x.cost) / x.cost }))
+    .sort((a, b) => b.pi - a.pi)
+    .map((x, i) => `<tr><td>${i + 1}. ${x.name}<br><span class="hint">${x.type} · ${x.location}</span></td><td>${money(x.cost)}</td>` +
+      `<td class="${cls(x.npv)}">${money(x.npv)}</td><td>${pct(x.irr)}</td><td>${x.pi.toFixed(2)}</td><td>${x.verdict}</td></tr>`).join("");
+  $("compare").innerHTML = `<table><thead><tr><th>Request (ranked)</th><th>Cost</th><th>NPV</th><th>IRR</th><th>Value per $1</th><th>Decision</th></tr></thead><tbody>${rows}</tbody></table>` +
+    `<div class="note">Ranked by present value returned per dollar invested (base case), so different-sized requests can be compared fairly.</div>`;
+}
+
+$("type").addEventListener("change", () => { $("life").value = DEFAULT_LIFE[$("type").value]; fillFromBench(); render(); });
+$("location").addEventListener("change", () => { fillFromBench(); render(); });
+$("useBench").addEventListener("click", () => { fillFromBench(); render(); });
+$("evaluate").addEventListener("click", render);
+$("save").addEventListener("click", () => {
+  const { r, e } = render(), b = e.scenarios["Base"];
+  saved.push({ name: r.name, type: r.type, location: r.location, cost: r.cost, npv: b.npv, irr: b.irr, verdict: e.verdict });
+  storeSaved(saved); renderCompare();
+});
+$("clear").addEventListener("click", () => { saved = []; storeSaved(saved); renderCompare(); });
+
+$("type").value = "High-End Skis";
+fillFromBench(); render(); renderCompare();
+</script>
+</body>
+</html>
