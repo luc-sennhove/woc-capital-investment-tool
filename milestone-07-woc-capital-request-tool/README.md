@@ -1,0 +1,42 @@
+# Milestone 7: Vibe-Coded Prototype: WOC Capital Request Tool
+
+**Built:** November 29, 2026, with AI-assisted coding (Claude) · **Directed by:** Luc Senn Hove
+
+| File | Contents |
+| --- | --- |
+| `index.html` | The tool. A single page with no installs or internet needed. |
+| [`PROMPT_LOG.md`](PROMPT_LOG.md) | Prompts, what the AI produced, how the math was tested, and what changed from v1 to v2 |
+| `screenshot.png` | The tool after the demo comparison |
+
+![WOC Capital Request Tool](screenshot.png)
+
+## How to run it
+
+Download `index.html` and open it in any browser. For the presentation demo, click **Load demo: same $30k of skis at each store**.
+
+## What it does
+
+This is the "ROI engine" step of our future-state process: one standard financial test for every capital request.
+
+1. A manager enters the purchase: store, asset type, cost and useful life.
+2. One click fills in what that asset type actually earned at that store in 2025, using benchmarks from WOC's dataset of 400 investments.
+3. The tool returns **NPV, IRR and payback** under low, base and high revenue scenarios and a decision against the **hurdle rate**: Approve, Send to CFO, or Reject. Requests under $5,000 are marked fast track.
+4. Saved requests are ranked side by side by value returned per dollar, so competing purchases can be compared before money is committed.
+
+## What the demo shows
+
+The same $30,000 of high-end skis:
+
+| Store | NPV at 10% | IRR | Decision |
+| --- | --- | --- | --- |
+| Park City | $81,229 | 151% | Approve |
+| Sandy | $32,142 | 70% | Approve |
+| Downtown SLC | $10,979 | 32% | Approve |
+
+**Location changes the answer.** Park City returns about seven times the value of Downtown SLC for the same purchase, which is exactly what WOC cannot see today.
+
+## Limits
+
+- Benchmarks are averages from one year of data; the revenue decline and useful life are assumptions the user should challenge.
+- Saved comparisons stay in the browser that made them. A production version would store requests in the shared data model and route approvals to the CFO.
+- It is a prototype to show the decision logic, not a finished system.
