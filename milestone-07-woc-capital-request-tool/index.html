@@ -127,6 +127,7 @@
       <h2>3. Compare requests</h2>
       <div id="compare"><p class="empty">Save two or more requests to compare them side by side.</p></div>
       <button class="secondary" id="clear" style="margin-top:10px">Clear comparison</button>
+      <button class="secondary" id="demo" style="margin-top:10px;margin-left:6px">Load demo: same $30k of skis at each store</button>
     </div>
   </section>
 </main>
@@ -272,6 +273,20 @@ $("save").addEventListener("click", () => {
   storeSaved(saved); renderCompare();
 });
 $("clear").addEventListener("click", () => { saved = []; storeSaved(saved); renderCompare(); });
+
+// Demo for the presentation: the same $30,000 ski purchase evaluated at each store with 2025 benchmarks.
+$("demo").addEventListener("click", () => {
+  saved = [];
+  $("type").value = "High-End Skis"; $("cost").value = 30000; $("life").value = 3;
+  $("decline").value = 15; $("hurdle").value = 10;
+  LOCATIONS.forEach(loc => {
+    $("location").value = loc; $("name").value = "Skis: " + loc;
+    fillFromBench();
+    const { r, e } = render(), b = e.scenarios["Base"];
+    saved.push({ name: r.name, type: r.type, location: r.location, cost: r.cost, npv: b.npv, irr: b.irr, verdict: e.verdict });
+  });
+  storeSaved(saved); renderCompare();
+});
 
 $("type").value = "High-End Skis";
 fillFromBench(); render(); renderCompare();
