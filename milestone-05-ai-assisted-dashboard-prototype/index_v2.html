@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northstar Marketing Collective | Social Media Campaign Requests (Draft 2)</title>
+  <!-- Bootstrap 5 CSS from CDN: provides the responsive grid and components -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* ===== Custom styles (small overrides on top of Bootstrap) ===== */
+    :root { --ns-navy: #1f2a44; --ns-teal: #1aa6a6; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .hero { background: linear-gradient(135deg, var(--ns-navy) 0%, #2e4a7a 100%); color: #fff; padding: 5rem 0; }
+    .hero .badge { background: var(--ns-teal); font-size: .9rem; }
+    .section-title { color: var(--ns-navy); font-weight: 700; }
+    .step-number { display: inline-flex; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--ns-teal); color: #fff; align-items: center; justify-content: center; font-weight: 700; }
+    .new-feature { border-left: 5px solid var(--ns-teal); }   /* highlights sections added in Draft 2 */
+    footer { background: var(--ns-navy); color: #cfd8e3; }
+    footer a { color: #fff; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 1. NAVIGATION BAR (Draft 2 adds links to the new Request and Tracker sections) ===== -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background-color: var(--ns-navy);">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">Northstar Marketing Collective</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#request">Request a Campaign</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tracker">Status Tracker</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== 2. HERO SECTION ===== -->
+  <header id="home" class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <span class="badge rounded-pill mb-3">Client Services</span>
+          <h1 class="display-5 fw-bold">Social Media Campaign Requests</h1>
+          <p class="lead mt-3">
+            Northstar Marketing Collective is a 12-person digital marketing agency serving small and
+            mid-sized businesses. This page is where clients and account managers request, review, and
+            track social media campaigns.
+          </p>
+          <!-- Draft 2 change: the call to action now points to the online form instead of email/phone -->
+          <a href="#request" class="btn btn-lg text-white" style="background: var(--ns-teal);">Submit a Campaign Request</a>
+          <a href="#tracker" class="btn btn-lg btn-outline-light ms-2">Check Campaign Status</a>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+          <div class="bg-white text-dark rounded-3 p-4 shadow">
+            <h6 class="text-uppercase text-muted mb-2">Office Hours</h6>
+            <p class="mb-1">Mon – Fri, 9:00 AM – 5:00 PM</p>
+            <p class="mb-1">Phone: (555) 014-2200</p>
+            <p class="mb-0">Email: requests@northstarmc.example</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 3. ABOUT THE PROCESS (core content from Draft 1 kept) ===== -->
+  <section id="about" class="py-5">
+    <div class="container">
+      <h2 class="section-title mb-4">About the Process</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <p>
+            A <strong>social media campaign request</strong> is how a client asks Northstar to plan, design, and
+            publish a set of posts or ads on platforms such as Instagram, Facebook, TikTok, and LinkedIn.
+            Each request becomes a small project for the creative team.
+          </p>
+          <h5 class="mt-4">Who uses this process</h5>
+          <ul>
+            <li><strong>Clients</strong> (small-business owners) who want to promote a product, event, or sale.</li>
+            <li><strong>Account managers</strong> who review requests and assign them to the creative team.</li>
+            <li><strong>Content creators and designers</strong> who produce the posts and ads.</li>
+            <li><strong>The marketing director</strong> who approves budgets and reviews results.</li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <h5>Improved steps (Draft 2)</h5>
+          <ol class="list-unstyled">
+            <li class="d-flex mb-3"><span class="step-number me-3">1</span><div><strong>Client submits the online request form</strong>, which requires budget, dates, platforms, and goals up front.</div></li>
+            <li class="d-flex mb-3"><span class="step-number me-3">2</span><div><strong>Account manager reviews the complete request</strong> and assigns it to the creative team (no follow-up emails needed for basic details).</div></li>
+            <li class="d-flex mb-3"><span class="step-number me-3">3</span><div><strong>Creative team produces content</strong> and sends drafts for client approval.</div></li>
+            <li class="d-flex mb-3"><span class="step-number me-3">4</span><div><strong>Status is updated in the tracker</strong> so clients and staff see the same information without emailing or calling.</div></li>
+            <li class="d-flex mb-3"><span class="step-number me-3">5</span><div><strong>Campaign is published</strong> and results are reported.</div></li>
+          </ol>
+          <div class="alert alert-info mt-3 mb-0">
+            <strong>What changed:</strong> the intake form standardizes the <em>inputs</em> to the process, and the
+            status tracker gives every user a shared view of each campaign's progress.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEW IN DRAFT 2 – FEATURE 1: ONLINE CAMPAIGN REQUEST FORM WITH VALIDATION =====
+       Process improvement: replaces email/phone/text intake with one structured channel.
+       Required fields and validation prevent incomplete requests, so account managers no longer
+       chase missing details. Submitted requests are added to the tracker immediately. -->
+  <section id="request" class="py-5 bg-light">
+    <div class="container">
+      <div class="p-4 p-md-5 bg-white rounded-3 shadow-sm new-feature">
+        <span class="badge text-bg-success mb-2">New in Draft 2</span>
+        <h2 class="section-title">Request a Campaign</h2>
+        <p class="text-muted">Complete all required fields. You will receive a request number you can use to track status below.</p>
+
+        <!-- novalidate turns off the browser's default bubbles so Bootstrap's validation styles show instead -->
+        <form id="requestForm" class="row g-3 needs-validation" novalidate>
+          <div class="col-md-6">
+            <label for="clientName" class="form-label">Business / client name *</label>
+            <input type="text" class="form-control" id="clientName" required minlength="2">
+            <div class="invalid-feedback">Please enter your business name.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="contactEmail" class="form-label">Contact email *</label>
+            <input type="email" class="form-control" id="contactEmail" required placeholder="name@business.com">
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="campaignName" class="form-label">Campaign name *</label>
+            <input type="text" class="form-control" id="campaignName" required minlength="3" placeholder="e.g., Spring Sale Launch">
+            <div class="invalid-feedback">Please give the campaign a name (at least 3 characters).</div>
+          </div>
+          <div class="col-md-6">
+            <label for="goal" class="form-label">Primary goal *</label>
+            <select class="form-select" id="goal" required>
+              <option value="" selected disabled>Choose…</option>
+              <option>Brand awareness</option>
+              <option>Event promotion</option>
+              <option>Product launch</option>
+              <option>Lead generation</option>
+              <option>Sales / promotion</option>
+            </select>
+            <div class="invalid-feedback">Please select a goal.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label d-block">Platforms * <span class="text-muted small">(choose at least one)</span></label>
+            <div id="platformGroup">
+              <div class="form-check form-check-inline"><input class="form-check-input platform" type="checkbox" value="Instagram" id="pIG"><label class="form-check-label" for="pIG">Instagram</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input platform" type="checkbox" value="Facebook" id="pFB"><label class="form-check-label" for="pFB">Facebook</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input platform" type="checkbox" value="TikTok" id="pTT"><label class="form-check-label" for="pTT">TikTok</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input platform" type="checkbox" value="LinkedIn" id="pLI"><label class="form-check-label" for="pLI">LinkedIn</label></div>
+            </div>
+            <div id="platformError" class="text-danger small d-none">Select at least one platform.</div>
+          </div>
+          <div class="col-md-3">
+            <label for="startDate" class="form-label">Desired start date *</label>
+            <input type="date" class="form-control" id="startDate" required>
+            <div class="invalid-feedback">Choose a start date that is in the future.</div>
+          </div>
+          <div class="col-md-3">
+            <label for="budget" class="form-label">Budget (USD) *</label>
+            <input type="number" class="form-control" id="budget" min="250" step="50" required placeholder="e.g., 1500">
+            <div class="invalid-feedback">Minimum campaign budget is $250.</div>
+          </div>
+          <div class="col-12">
+            <label for="description" class="form-label">Campaign description *</label>
+            <textarea class="form-control" id="description" rows="3" required minlength="20" placeholder="What are you promoting? Who is the audience? Any key dates or offers?"></textarea>
+            <div class="invalid-feedback">Please describe the campaign in at least 20 characters.</div>
+          </div>
+          <div class="col-12 d-flex gap-2">
+            <button class="btn text-white" style="background: var(--ns-teal);" type="submit">Submit Request</button>
+            <button class="btn btn-outline-secondary" type="reset" id="resetBtn">Clear</button>
+          </div>
+        </form>
+
+        <!-- Success message shown after a valid submission -->
+        <div id="successMsg" class="alert alert-success mt-4 d-none" role="alert"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEW IN DRAFT 2 – FEATURE 2: SEARCHABLE CAMPAIGN STATUS TRACKER =====
+       Process improvement: replaces the hand-updated static table and "call your account manager"
+       with a live, searchable table. Clients, account managers, and creatives all see one shared
+       source of status information, which reduces status-check emails and phone calls. -->
+  <section id="tracker" class="py-5">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
+        <div>
+          <span class="badge text-bg-success mb-2">New in Draft 2</span>
+          <h2 class="section-title mb-0">Campaign Status Tracker</h2>
+          <p class="text-muted mb-0">Search by request number, client, campaign, platform, owner, or status.</p>
+        </div>
+        <div class="mt-3 mt-md-0" style="min-width: 280px;">
+          <input type="search" id="searchBox" class="form-control" placeholder="🔍 Search campaigns…" aria-label="Search campaigns">
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle" id="trackerTable">
+          <thead class="table-dark">
+            <tr><th>Request #</th><th>Client</th><th>Campaign</th><th>Platform(s)</th><th>Start</th><th>Budget</th><th>Owner</th><th>Status</th></tr>
+          </thead>
+          <tbody><!-- rows are rendered by JavaScript --></tbody>
+        </table>
+      </div>
+      <p id="resultCount" class="text-muted small"></p>
+    </div>
+  </section>
+
+  <!-- ===== 4. CURRENT INFORMATION / PROCESS UPDATES (kept from Draft 1) ===== -->
+  <section id="updates" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title mb-4">Process Updates</h2>
+      <ul class="list-group">
+        <li class="list-group-item"><strong>Nov 1:</strong> New! Submit campaign requests using the online form and check progress in the Status Tracker above.</li>
+        <li class="list-group-item"><strong>Oct 20:</strong> Holiday campaign requests should be submitted by November 10 to guarantee a December launch.</li>
+        <li class="list-group-item"><strong>Oct 13:</strong> Our TikTok content specialist is now available for short-form video campaigns.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 5. FOOTER ===== -->
+  <footer id="contact" class="py-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h5 class="text-white">Contact Northstar</h5>
+          <p class="mb-1">410 Harbor Street, Suite 300</p>
+          <p class="mb-1">Phone: (555) 014-2200</p>
+          <p class="mb-0">Email: <a href="mailto:requests@northstarmc.example">requests@northstarmc.example</a></p>
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+          <h5 class="text-white">Follow us</h5>
+          <a href="#" class="me-3">Instagram</a><a href="#" class="me-3">Facebook</a><a href="#" class="me-3">LinkedIn</a><a href="#">TikTok</a>
+          <p class="small mt-3 mb-0">&copy; 2026 Northstar Marketing Collective. Draft 2 – Improved Process.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    /* =====================================================================
+       CLIENT-SIDE JAVASCRIPT FOR THE DRAFT 2 FEATURES (no server required)
+       ===================================================================== */
+
+    // ---- Sample data: existing campaigns that previously lived in a static table ----
+    const seedCampaigns = [
+      { id: 'NS-1041', client: 'Bluebird Bakery',       campaign: 'Fall Pastry Launch',           platforms: 'Instagram',           start: '2026-10-15', budget: 1200, owner: 'J. Alvarez', status: 'Awaiting Client Approval' },
+      { id: 'NS-1042', client: 'Summit Fitness',        campaign: 'New Year Membership Promo',    platforms: 'Facebook, Instagram', start: '2026-12-26', budget: 3500, owner: 'M. Chen',    status: 'Budget Review' },
+      { id: 'NS-1043', client: 'Riverside Dental',      campaign: 'Back-to-School Checkups',      platforms: 'Facebook',            start: '2026-08-20', budget: 800,  owner: 'J. Alvarez', status: 'Live' },
+      { id: 'NS-1044', client: 'Oak & Iron Furniture',  campaign: 'Holiday Showroom Event',       platforms: 'TikTok, Instagram',   start: '2026-11-20', budget: 2200, owner: 'R. Patel',   status: 'In Production' },
+      { id: 'NS-1045', client: 'Harbor View Realty',    campaign: 'Open House Weekend',           platforms: 'Facebook, LinkedIn',  start: '2026-11-08', budget: 950,  owner: 'M. Chen',    status: 'Scheduled' }
+    ];
+
+    // Requests are saved in the browser (localStorage) so they survive a page refresh.
+    let campaigns = JSON.parse(localStorage.getItem('ns_campaigns_v2') || 'null') || seedCampaigns;
+    function save() { localStorage.setItem('ns_campaigns_v2', JSON.stringify(campaigns)); }
+
+    // Bootstrap badge color for each status
+    function statusBadge(status) {
+      const map = { 'Submitted': 'secondary', 'Budget Review': 'warning', 'In Production': 'primary',
+                    'Awaiting Client Approval': 'info', 'Scheduled': 'dark', 'Live': 'success', 'Complete': 'success' };
+      return `<span class="badge text-bg-${map[status] || 'secondary'}">${status}</span>`;
+    }
+
+    // ---- FEATURE 2: render the tracker table, optionally filtered by a search term ----
+    function renderTable(filter = '') {
+      const tbody = document.querySelector('#trackerTable tbody');
+      const term = filter.trim().toLowerCase();
+      const rows = campaigns.filter(c =>
+        Object.values(c).join(' ').toLowerCase().includes(term));
+      tbody.innerHTML = rows.map(c => `
+        <tr>
+          <td class="fw-semibold">${c.id}</td><td>${c.client}</td><td>${c.campaign}</td><td>${c.platforms}</td>
+          <td>${c.start}</td><td>$${Number(c.budget).toLocaleString()}</td><td>${c.owner}</td><td>${statusBadge(c.status)}</td>
+        </tr>`).join('') || `<tr><td colspan="8" class="text-center text-muted py-4">No campaigns match your search.</td></tr>`;
+      document.getElementById('resultCount').textContent = `${rows.length} of ${campaigns.length} campaigns shown`;
+    }
+    document.getElementById('searchBox').addEventListener('input', e => renderTable(e.target.value));
+
+    // ---- FEATURE 1: form validation and submission ----
+    const form = document.getElementById('requestForm');
+    const startDate = document.getElementById('startDate');
+    // Only allow future start dates
+    startDate.min = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const platforms = [...document.querySelectorAll('.platform:checked')].map(p => p.value);
+      const platformError = document.getElementById('platformError');
+      platformError.classList.toggle('d-none', platforms.length > 0);
+
+      // Bootstrap validation: adds .was-validated so :invalid fields show red feedback
+      form.classList.add('was-validated');
+      if (!form.checkValidity() || platforms.length === 0) return;
+
+      // Build the new request and add it to the tracker
+      const nextNum = 1041 + campaigns.length;
+      const req = {
+        id: `NS-${nextNum}`,
+        client: document.getElementById('clientName').value.trim(),
+        campaign: document.getElementById('campaignName').value.trim(),
+        platforms: platforms.join(', '),
+        start: startDate.value,
+        budget: Number(document.getElementById('budget').value),
+        owner: 'Unassigned',
+        status: 'Submitted'
+      };
+      campaigns.push(req); save(); renderTable(document.getElementById('searchBox').value);
+
+      // Success message with the request number
+      const msg = document.getElementById('successMsg');
+      msg.innerHTML = `<strong>Request ${req.id} received!</strong> Thanks, ${req.client}. An account manager will review
+        "${req.campaign}" (${req.platforms}, starting ${req.start}, budget $${req.budget.toLocaleString()}) within one business day.
+        Track it in the <a href="#tracker" class="alert-link">Status Tracker</a>.`;
+      msg.classList.remove('d-none');
+      form.reset(); form.classList.remove('was-validated');
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      form.classList.remove('was-validated');
+      document.getElementById('platformError').classList.add('d-none');
+      document.getElementById('successMsg').classList.add('d-none');
+    });
+
+    renderTable();   // initial render
+  </script>
+</body>
+</html>
