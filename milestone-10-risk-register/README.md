@@ -1,4 +1,4 @@
-# Milestone 7: Cybersecurity, Privacy and Governance Risk Register
+# Milestone 10: Cybersecurity, Privacy and Governance Risk Register
 
 **Owner:** Carson Malo · **Source:** the team's executive presentation, slide 9 (draft of November 29, 2026). Recorded here as a standalone artifact.
 
@@ -19,5 +19,5 @@ The top three risks introduced by putting WOC's real capital, revenue and margin
 ## Why these three
 
 - Risk 1 comes straight from the WOC case: informal offboarding has left dozens of former seasonal employees with active system access.
-- Risk 2 matters only if WOC moves to a SaaS platform (see Milestone 6), so the monthly export keeps WOC's data portable.
+- Risk 2 matters only if WOC moves to a SaaS platform (see Milestone 9), so the monthly export keeps WOC's data portable.
 - Risk 3 is specific to this tool: once purchases are approved on a hurdle rate, people have a reason to game the inputs.

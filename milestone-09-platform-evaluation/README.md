@@ -1,4 +1,4 @@
-# Milestone 6: Platform Evaluation
+# Milestone 9: Platform Evaluation
 
 **Source:** the team's executive presentation, slide 7 (draft of November 29, 2026). Recorded here as a standalone artifact.
 

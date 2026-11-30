@@ -1,4 +1,4 @@
-# Milestone 8: AI Governance and Implementation Roadmap
+# Milestone 11: AI Governance and Implementation Roadmap
 
 **Source:** the team's executive presentation, slides 8 and 11 (draft of November 29, 2026). Recorded here as a standalone artifact.
 
@@ -30,7 +30,7 @@ Pilot small, prove it, then scale.
 | --- | --- | --- |
 | **First 30 days: Foundation** | CFO sets a 10-12% hurdle rate and approval tiers. Two years of capital spending moves into the data model. IT turns on MFA. | At least 95% of capex rows load cleanly and the policy is published |
 | **Days 60-90: Pilot** | Rental gear at Downtown SLC only. Back-test 3 to 5 past purchases. Train every store manager. | 100% of pilot requests carry an ROI analysis; decisions within 5 business days |
-| **6-12 months: Scale** | Add Sandy, Park City, vehicles and fixtures. Decide build vs. buy (Milestone 6). Run the first post-purchase audit. | At least 90% of capex dollars go through the tool, and ROI beats the baseline |
+| **6-12 months: Scale** | Add Sandy, Park City, vehicles and fixtures. Decide build vs. buy (Milestone 9). Run the first post-purchase audit. | At least 90% of capex dollars go through the tool, and ROI beats the baseline |
 
 ### Adoption risk
 

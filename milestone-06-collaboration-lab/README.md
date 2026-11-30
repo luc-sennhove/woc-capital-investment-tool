@@ -1,4 +1,4 @@
-# Milestone 4: IS Collaboration Lab (Air Fryer Import Business)
+# Milestone 6: IS Collaboration Lab (Air Fryer Import Business)
 
 **Completed:** October 25-26, 2026 · **Team:** Hayes Deaver, Noah Gardinera, Brendan Song, Luc Senn Hove
 
