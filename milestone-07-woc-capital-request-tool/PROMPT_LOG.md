@@ -54,6 +54,20 @@ The page was then tested in a browser by saving three requests (skis at Park Cit
 
 **Result shown in the presentation:** the same $30,000 of skis is worth about **$81K** in present value at Park City, **$32K** at Sandy and **$11K** at Downtown SLC (3-year life, 15% yearly revenue decline, 10% hurdle rate).
 
+## Version 3: fix found by using it (December 7, 2026)
+
+**What happened:** while practicing the demo, Luc changed the purchase cost from $30,000 to $10,000 and asked:
+
+> how do I know what to put on the bottom
+
+The revenue and upkeep fields were still showing the $30,000 figures, because v2 only refilled them when the button was clicked. The page looked fine but would have calculated a wrong answer.
+
+**Change:** a new cost now refills revenue and upkeep from the 2025 benchmark, and every other field recalculates the result as it is edited, so the form and the result can't disagree.
+
+**How it was checked:** in a browser, Downtown SLC skis at $10,000 with a two-year life, with no button clicks. Revenue and upkeep refilled to $8,000 and $1,500, base-case NPV came to $289 (matching a hand calculation) and the decision was "Send to CFO." Typing revenue by hand still works and recalculates.
+
+**Lesson:** the bug only showed up when a person used the tool, not when the AI wrote it. Same rule as the rest of our project: check the output yourself.
+
 ## Rules followed (from our AI governance plan)
 
 - Every number on the page is calculated by code from visible inputs. The AI wrote the code; it does not generate any figure at run time.

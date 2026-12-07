@@ -266,6 +266,10 @@ function renderCompare() {
 $("type").addEventListener("change", () => { $("life").value = DEFAULT_LIFE[$("type").value]; fillFromBench(); render(); });
 $("location").addEventListener("change", () => { fillFromBench(); render(); });
 $("useBench").addEventListener("click", () => { fillFromBench(); render(); });
+// Keep the form and the result in step: a new cost refills revenue and upkeep from the 2025 benchmark,
+// and any other edit recalculates straight away, so a stale number can never sit next to a fresh one.
+$("cost").addEventListener("input", () => { fillFromBench(); render(); });
+["name", "life", "rev", "maint", "decline", "hurdle"].forEach(id => $(id).addEventListener("input", render));
 $("evaluate").addEventListener("click", render);
 $("save").addEventListener("click", () => {
   const { r, e } = render(), b = e.scenarios["Base"];

@@ -5,14 +5,16 @@
 | File | Contents |
 | --- | --- |
 | `index.html` | The tool. A single page with no installs or internet needed. |
-| [`PROMPT_LOG.md`](PROMPT_LOG.md) | Prompts, what the AI produced, how the math was tested, and what changed from v1 to v2 |
+| [`PROMPT_LOG.md`](PROMPT_LOG.md) | Prompts, what the AI produced, how the math was tested, and what changed across the three versions |
 | `screenshot.png` | The tool after the demo comparison |
 
 ![WOC Capital Request Tool](screenshot.png)
 
 ## How to run it
 
-Download `index.html` and open it in any browser. For the presentation demo, click **Load demo: same $30k of skis at each store**.
+**Live version:** https://luc-sennhove.github.io/woc-capital-investment-tool/milestone-07-woc-capital-request-tool/
+
+Or download `index.html` and open it in any browser. For the presentation demo, click **Load demo: same $30k of skis at each store**.
 
 ## What it does
 
