@@ -146,6 +146,9 @@ const LOCATIONS = ["Downtown SLC", "Park City", "Sandy"];
 const TYPES = ["High-End Skis", "E-Bikes", "Guided Tour Vans", "Store Remodel"];
 const DEFAULT_LIFE = {"High-End Skis": 3, "E-Bikes": 4, "Guided Tour Vans": 6, "Store Remodel": 8};
 const FAST_TRACK_LIMIT = 5000; // roadmap: items under $5k skip full review
+// Lowest and highest purchase cost per asset type in the 2025 dataset. Anything outside is flagged.
+const COST_RANGE = {"E-Bikes": [5583, 49523], "Guided Tour Vans": [5254, 48409], "High-End Skis": [5099, 49005], "Store Remodel": [5195, 48682]};
+const REVENUE_FLAG = 1.30; // revenue typed more than 30% above the store's 2025 average is flagged
 
 // ---- Finance functions (deterministic) ----
 function cashFlows(cost, rev1, maint, life, declinePct) {
@@ -224,6 +227,18 @@ function readInputs() {
     decline: +$("decline").value || 0, hurdle: (+$("hurdle").value || 0) / 100
   };
 }
+// Risk-register control: out-of-range assumptions are flagged before a request can be approved.
+function inputFlags(r) {
+  const flags = [], [lo, hi] = COST_RANGE[r.type], b = BENCH[r.type][r.location];
+  if (r.cost < lo || r.cost > hi) {
+    flags.push(`Cost of ${money(r.cost)} is ${r.cost < lo ? "below" : "above"} anything WOC paid for ${r.type} in 2025 (${money(lo)} to ${money(hi)}). Confirm the amount.`);
+  }
+  const typical = r.cost * b.revMultiple;
+  if (r.rev > typical * REVENUE_FLAG) {
+    flags.push(`Year-1 revenue of ${money(r.rev)} is ${Math.round((r.rev / typical - 1) * 100)}% above the 2025 average for ${r.type} at ${r.location} (${money(typical)}). Attach evidence.`);
+  }
+  return flags;
+}
 function evaluate(r) {
   const out = {};
   [["Low (–20%)", 0.8], ["Base", 1.0], ["High (+20%)", 1.2]].forEach(([label, k]) => {
@@ -231,8 +246,12 @@ function evaluate(r) {
     out[label] = { rev: r.rev * k, npv: npv(r.hurdle, flows), irr: irr(flows), payback: payback(flows) };
   });
   const base = out["Base"], low = out["Low (–20%)"];
+  const flags = inputFlags(r);
   let verdict, kind, reason;
-  if (base.npv < 0) {
+  if (flags.length) {
+    verdict = "Flagged: check inputs"; kind = "review";
+    reason = "An input is outside what WOC saw in 2025, so this can't be approved as entered.";
+  } else if (base.npv < 0) {
     verdict = "Reject"; kind = "reject";
     reason = `Base case does not earn the ${(r.hurdle * 100).toFixed(1)}% hurdle rate over ${r.life} years.`;
   } else if (low.npv < 0) {
@@ -242,8 +261,9 @@ function evaluate(r) {
     verdict = "Approve"; kind = "approve";
     reason = "Clears the hurdle rate even if revenue comes in 20% below plan.";
   }
-  const tier = r.cost < FAST_TRACK_LIMIT ? "Fast track: under $5,000, skips full review" : "Full review: $5,000 or more";
-  return { scenarios: out, verdict, kind, reason, tier };
+  const tier = flags.length ? "Flagged requests need CFO sign-off before approval."
+    : r.cost < FAST_TRACK_LIMIT ? "Fast track: under $5,000, skips full review" : "Full review: $5,000 or more";
+  return { scenarios: out, verdict, kind, reason, tier, flags };
 }
 function render() {
   const r = readInputs();
@@ -255,7 +275,9 @@ function render() {
   const e = evaluate(r);
   $("decision").innerHTML =
     `<div class="decision ${e.kind}"><div class="label">${r.name.toUpperCase()} · ${r.type} · ${r.location}</div>` +
-    `<div class="verdict">${e.verdict}</div><div>${e.reason}</div><div style="margin-top:6px;opacity:.9">${e.tier}</div></div>`;
+    `<div class="verdict">${e.verdict}</div><div>${e.reason}</div>` +
+    (e.flags.length ? `<ul style="margin:8px 0 0;padding-left:18px">${e.flags.map(f => `<li>${f}</li>`).join("")}</ul>` : "") +
+    `<div style="margin-top:6px;opacity:.9">${e.tier}</div></div>`;
   $("scenarios").innerHTML = Object.entries(e.scenarios).map(([k, s]) =>
     `<tr><td>${k}</td><td>${money(s.rev)}</td><td class="${cls(s.npv)}">${money(s.npv)}</td><td>${pct(s.irr)}</td><td>${yrs(s.payback)}</td></tr>`
   ).join("");

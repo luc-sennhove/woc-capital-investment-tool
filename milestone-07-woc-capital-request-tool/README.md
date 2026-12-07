@@ -5,7 +5,7 @@
 | File | Contents |
 | --- | --- |
 | `index.html` | The tool. A single page with no installs or internet needed. |
-| [`PROMPT_LOG.md`](PROMPT_LOG.md) | Prompts, what the AI produced, how the math was tested, and what changed across the four versions |
+| [`PROMPT_LOG.md`](PROMPT_LOG.md) | Prompts, what the AI produced, how the math was tested, and what changed across the five versions |
 | `screenshot.png` | The tool after the demo comparison |
 
 ![WOC Capital Request Tool](screenshot.png)
@@ -23,7 +23,8 @@ This is the "ROI engine" step of our future-state process: one standard financia
 1. A manager enters the purchase: store, asset type, cost and useful life.
 2. The tool fills in what that asset type actually earned at that store in 2025, using benchmarks from WOC's dataset of 400 investments.
 3. The tool returns **NPV, IRR and payback** under low, base and high revenue scenarios and a decision against the **hurdle rate**: Approve, Send to CFO, or Reject. Requests under $5,000 are marked fast track.
-4. Saved requests are ranked side by side by value returned per dollar, so competing purchases can be compared before money is committed.
+4. Inputs are checked against WOC's 2025 data. A cost outside what WOC paid for that asset type, or revenue typed more than 30% above the store's average, is flagged and needs CFO sign-off (the "manipulated inputs" control in our risk register).
+5. Saved requests are ranked side by side by value returned per dollar, so competing purchases can be compared before money is committed.
 
 ## What the demo shows
 

@@ -78,6 +78,26 @@ The revenue and upkeep fields were still showing the $30,000 figures, because v2
 
 **How it was checked:** in a browser: the page loads empty; clicking Save with nothing entered does nothing; picking Park City, then High-End Skis, then typing $30,000 gives $55,900 revenue, $3,700 upkeep, NPV $81,229 and "Approve", the same numbers as before; "Load demo" still builds the three-store comparison.
 
+## Version 5: flag inputs that don't make sense (December 7, 2026)
+
+**What Luc noticed while testing:**
+
+> i just feel like the tool doesnt totally make sense cus u could pick guided tour vans for 2000
+
+He was right: v4 evaluated a $2,000 tour van without comment and even labeled it fast track. Every tour van purchase in WOC's 2025 data cost between $5,254 and $48,409.
+
+**Change:** the tool now checks inputs against WOC's own 2025 data before it will approve anything.
+
+- A cost below or above anything WOC paid for that asset type in 2025 is flagged.
+- Revenue typed more than 30% above the 2025 average for that asset type at that store is flagged.
+- A flagged request shows "Flagged: check inputs" with the reason, and needs CFO sign-off. It cannot come out as "Approve."
+
+This is the third control in our risk register (Milestone 6): out-of-range assumptions are flagged so a requester cannot inflate the numbers to clear the hurdle rate.
+
+**How it was checked:** in a browser: a tour van at $2,000 and at $60,000 were both flagged with the 2025 range shown; at $30,000 it was not. Revenue typed up to $45,000 on a $30,000 van (70% above the store average) was flagged; $30,000 (13% above) was not. The three-store ski demo still shows no flags and the same numbers as before.
+
+**Limit:** the dataset records amounts, not what was bought, so the check is against what WOC spent, not against what a van should cost.
+
 ## Rules followed (from our AI governance plan)
 
 - Every number on the page is calculated by code from visible inputs. The AI wrote the code; it does not generate any figure at run time.
