@@ -68,6 +68,16 @@ The revenue and upkeep fields were still showing the $30,000 figures, because v2
 
 **Lesson:** the bug only showed up when a person used the tool, not when the AI wrote it. Same rule as the rest of our project: check the output yourself.
 
+## Version 4: start empty for the live demo (December 7, 2026)
+
+**Request (Luc):**
+
+> when i open the tool its already filled out can we make it empty so I have to show them how to work it
+
+**Change:** the page now opens with a blank request. Store and asset type start on "Choose...", cost and revenue are empty, and the result panel says to fill in the request. Useful life is set when the asset type is picked, and revenue and upkeep fill in as soon as store, asset type and cost are all entered. Saved comparisons are no longer kept between page loads, so every demo starts clean. The hurdle rate (10%) and yearly revenue decline (15%) stay pre-set because they are policy settings, not part of a request.
+
+**How it was checked:** in a browser: the page loads empty; clicking Save with nothing entered does nothing; picking Park City, then High-End Skis, then typing $30,000 gives $55,900 revenue, $3,700 upkeep, NPV $81,229 and "Approve", the same numbers as before; "Load demo" still builds the three-store comparison.
+
 ## Rules followed (from our AI governance plan)
 
 - Every number on the page is calculated by code from visible inputs. The AI wrote the code; it does not generate any figure at run time.

@@ -56,7 +56,7 @@
   <section class="card">
     <h2>1. New capital request</h2>
     <label for="name">Request name</label>
-    <input id="name" value="Rental skis refresh">
+    <input id="name" placeholder="e.g. Rental skis refresh">
 
     <div class="row">
       <div>
@@ -72,11 +72,11 @@
     <div class="row">
       <div>
         <label for="cost">Purchase cost ($)</label>
-        <input id="cost" type="number" min="0" step="500" value="30000">
+        <input id="cost" type="number" min="0" step="500" placeholder="e.g. 30000">
       </div>
       <div>
         <label for="life">Useful life (years)</label>
-        <input id="life" type="number" min="1" max="15" step="1" value="3">
+        <input id="life" type="number" min="1" max="15" step="1" placeholder="Set by asset type">
       </div>
     </div>
 
@@ -189,23 +189,31 @@ const cls = v => v < 0 ? "neg" : "pos";
 const $ = id => document.getElementById(id);
 
 // ---- UI wiring ----
+// The page opens empty so a request can be entered from scratch.
+$("location").add(new Option("Choose a store", ""));
+$("type").add(new Option("Choose an asset type", ""));
 LOCATIONS.forEach(l => $("location").add(new Option(l, l)));
 TYPES.forEach(t => $("type").add(new Option(t, t)));
-$("location").value = "Park City";
 
 function showBench() {
-  const b = BENCH[$("type").value][$("location").value];
+  const t = $("type").value, l = $("location").value;
+  if (!t || !l) {
+    $("bench").innerHTML = "Pick a store and an asset type to see what similar purchases earned there in 2025.";
+    return;
+  }
+  const b = BENCH[t][l];
   $("bench").innerHTML =
-    `<b>2025 at ${$("location").value}, ${$("type").value}</b> (${b.n} purchases): ` +
+    `<b>2025 at ${l}, ${t}</b> (${b.n} purchases): ` +
     `first-year revenue was <b>${b.revMultiple.toFixed(2)}×</b> cost, upkeep took <b>${Math.round(b.maintShare * 100)}%</b> of revenue, ` +
     `average first-year ROI <b class="${cls(b.avgRoi)}">${b.avgRoi > 0 ? "+" : ""}${b.avgRoi}%</b>, and ${Math.round(b.lossShare * 100)}% lost money in year one.`;
 }
 function fillFromBench() {
-  const b = BENCH[$("type").value][$("location").value];
-  const cost = +$("cost").value || 0;
+  showBench();
+  const t = $("type").value, l = $("location").value, cost = +$("cost").value || 0;
+  if (!t || !l || cost <= 0) return; // nothing to fill until store, asset type and cost are in
+  const b = BENCH[t][l];
   $("rev").value = Math.round(cost * b.revMultiple / 100) * 100;
   $("maint").value = Math.round(cost * b.revMultiple * b.maintShare / 100) * 100;
-  showBench();
 }
 function readInputs() {
   return {
@@ -238,7 +246,13 @@ function evaluate(r) {
   return { scenarios: out, verdict, kind, reason, tier };
 }
 function render() {
-  const r = readInputs(), e = evaluate(r);
+  const r = readInputs();
+  if (!r.location || !r.type || r.cost <= 0 || r.rev <= 0) {
+    $("decision").innerHTML = '<p class="empty">Fill in the request on the left: pick a store and an asset type, then enter the cost. The result appears here.</p>';
+    $("scenarios").innerHTML = '<tr><td colspan="5" class="empty" style="text-align:center">No request yet</td></tr>';
+    return null;
+  }
+  const e = evaluate(r);
   $("decision").innerHTML =
     `<div class="decision ${e.kind}"><div class="label">${r.name.toUpperCase()} · ${r.type} · ${r.location}</div>` +
     `<div class="verdict">${e.verdict}</div><div>${e.reason}</div><div style="margin-top:6px;opacity:.9">${e.tier}</div></div>`;
@@ -248,11 +262,8 @@ function render() {
   return { r, e };
 }
 
-// ---- Comparison (kept in this browser only) ----
-const KEY = "woc-capital-requests";
-function loadSaved() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (_) { return []; } }
-function storeSaved(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (_) {} }
-let saved = loadSaved();
+// ---- Comparison (kept until the page is reloaded, so every demo starts empty) ----
+let saved = [];
 function renderCompare() {
   if (saved.length === 0) { $("compare").innerHTML = '<p class="empty">Save two or more requests to compare them side by side.</p>'; return; }
   const rows = saved.map(x => ({ ...x, pi: (x.npv + x.cost) / x.cost }))
@@ -263,7 +274,7 @@ function renderCompare() {
     `<div class="note">Ranked by present value returned per dollar invested (base case), so different-sized requests can be compared fairly.</div>`;
 }
 
-$("type").addEventListener("change", () => { $("life").value = DEFAULT_LIFE[$("type").value]; fillFromBench(); render(); });
+$("type").addEventListener("change", () => { $("life").value = DEFAULT_LIFE[$("type").value] || ""; fillFromBench(); render(); });
 $("location").addEventListener("change", () => { fillFromBench(); render(); });
 $("useBench").addEventListener("click", () => { fillFromBench(); render(); });
 // Keep the form and the result in step: a new cost refills revenue and upkeep from the 2025 benchmark,
@@ -272,11 +283,13 @@ $("cost").addEventListener("input", () => { fillFromBench(); render(); });
 ["name", "life", "rev", "maint", "decline", "hurdle"].forEach(id => $(id).addEventListener("input", render));
 $("evaluate").addEventListener("click", render);
 $("save").addEventListener("click", () => {
-  const { r, e } = render(), b = e.scenarios["Base"];
+  const out = render();
+  if (!out) return; // nothing to save until the request is filled in
+  const { r, e } = out, b = e.scenarios["Base"];
   saved.push({ name: r.name, type: r.type, location: r.location, cost: r.cost, npv: b.npv, irr: b.irr, verdict: e.verdict });
-  storeSaved(saved); renderCompare();
+  renderCompare();
 });
-$("clear").addEventListener("click", () => { saved = []; storeSaved(saved); renderCompare(); });
+$("clear").addEventListener("click", () => { saved = []; renderCompare(); });
 
 // Demo for the presentation: the same $30,000 ski purchase evaluated at each store with 2025 benchmarks.
 $("demo").addEventListener("click", () => {
@@ -289,11 +302,10 @@ $("demo").addEventListener("click", () => {
     const { r, e } = render(), b = e.scenarios["Base"];
     saved.push({ name: r.name, type: r.type, location: r.location, cost: r.cost, npv: b.npv, irr: b.irr, verdict: e.verdict });
   });
-  storeSaved(saved); renderCompare();
+  renderCompare();
 });
 
-$("type").value = "High-End Skis";
-fillFromBench(); render(); renderCompare();
+showBench(); render(); renderCompare();
 </script>
 </body>
 </html>
